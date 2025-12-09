@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="h4 mb-0">Área do Profissional</h2>
+    <small class="text-muted">Bem-vindo, {{ profissional.nome }}</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'emitir_receita' %}">Emitir Receita</a>
+    <a class="btn btn-outline-secondary" href="{% url 'logout_profissional' %}">Logout</a>
+  </div>
+</div>
+
+<div class="p-3 bg-white rounded shadow-sm mb-3">
+  <h5 class="mb-2">Consultas</h5>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Paciente</th><th>Data/Hora</th><th>Tipo</th><th>Status</th><th>Ações</th></tr>
+      </thead>
+      <tbody>
+        {% for c in consultas %}
+        <tr>
+          <td>{{ c.paciente.nome }}</td>
+          <td>{{ c.data_horario|date:"d/m/Y H:i" }}</td>
+          <td>{{ c.get_tipo_display }}</td>
+          <td>{{ c.get_status_display }}</td>
+          <td class="d-flex gap-1">
+            <a class="btn btn-sm btn-success" href="{% url 'aceitar_consulta' c.id %}">Aceitar</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'recusar_consulta' c.id %}">Recusar</a>
+            <form method="post" action="{% url 'remarcar_consulta' c.id %}" class="d-flex gap-1">
+              {% csrf_token %}
+              <input class="form-control form-control-sm" type="datetime-local" name="nova_data" required>
+              <button class="btn btn-sm btn-outline-primary" type="submit">Remarcar</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Nenhuma consulta.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="p-3 bg-white rounded shadow-sm">
+  <h5 class="mb-2">Receitas emitidas</h5>
+  <ul class="list-group list-group-flush">
+    {% for r in receitas %}
+      <li class="list-group-item">
+        <div><strong>{{ r.paciente.nome }}</strong> - {{ r.emitida_em|date:"d/m/Y H:i" }}</div>
+        <div class="text-muted small">{{ r.texto }}</div>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">Nenhuma receita.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

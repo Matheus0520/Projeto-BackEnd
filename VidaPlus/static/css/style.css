@@ -1,0 +1,4 @@
+body { font-family: "Helvetica Neue", Arial, sans-serif; }
+.navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
+.card, .shadow-sm, .table { border-radius: 0.75rem; }
+.btn-primary { background: linear-gradient(135deg, #1f8ef1, #0061d5); border: none; }

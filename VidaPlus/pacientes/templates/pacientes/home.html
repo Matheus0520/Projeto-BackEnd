@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+  <h1 class="h4">Bem-vindo ao VidaPlus</h1>
+  <p class="text-muted">SGHSS para agendar consultas e acompanhar históricos.</p>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{% url 'agendar_consulta' %}">Agendar Consulta</a>
+    <a class="btn btn-outline-primary" href="{% url 'listar_consultas' %}">Ver Consultas</a>
+    <a class="btn btn-outline-secondary" href="{% url 'cadastrar_paciente' %}">Cadastrar Paciente</a>
+  </div>
+</div>
+{% endblock %}

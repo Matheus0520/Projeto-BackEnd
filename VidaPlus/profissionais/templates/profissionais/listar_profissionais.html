@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profissionais</h2>
+<a class="btn btn-primary mb-3" href="{% url 'cadastrar_profissional' %}">Cadastrar</a>
+<a class="btn btn-outline-primary mb-3" href="{% url 'emitir_receita' %}">Emitir Receita</a>
+<table class="table table-striped bg-white shadow-sm">
+  <thead><tr><th>Nome</th><th>Email</th><th>Especialidade</th><th>CRM</th></tr></thead>
+  <tbody>
+    {% for p in profissionais %}
+    <tr><td>{{ p.nome }}</td><td>{{ p.email }}</td><td>{{ p.especialidade }}</td><td>{{ p.crm }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Nenhum profissional cadastrado.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

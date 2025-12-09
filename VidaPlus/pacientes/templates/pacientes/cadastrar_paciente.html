@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cadastrar Paciente</h2>
+<form method="post" class="bg-white p-3 rounded shadow-sm">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Nome</label>
+    <input class="form-control" name="nome" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Telefone</label>
+    <input class="form-control" name="telefone">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Data de Nascimento</label>
+    <input class="form-control" type="date" name="data_nascimento">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Senha (para login)</label>
+    <input class="form-control" type="password" name="senha" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+</form>
+{% endblock %}

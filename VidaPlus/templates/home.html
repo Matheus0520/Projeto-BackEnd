@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm text-center">
+  <h1 class="mb-3">VidaPlus SGHSS</h1>
+  <p class="text-muted">Gestão hospitalar e serviços de saúde de forma simples e segura.</p>
+  <div class="d-flex flex-column flex-md-row justify-content-center gap-2 mt-3">
+    <a class="btn btn-primary" href="{% url 'login_paciente' %}">Sou Paciente</a>
+    <a class="btn btn-outline-primary" href="{% url 'login_profissional' %}">Sou Profissional</a>
+    <a class="btn btn-outline-secondary" href="/admin-area/">Área Administrativa</a>
+  </div>
+</div>
+{% endblock %}

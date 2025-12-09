@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="h4 mb-0">Área do Paciente</h2>
+    <small class="text-muted">Bem-vindo, {{ paciente.nome }}</small>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'agendar_consulta' %}">Agendar Consulta</a>
+    <a class="btn btn-outline-secondary" href="{% url 'logout_paciente' %}">Logout</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5 class="mb-2">Consultas</h5>
+      <ul class="list-group list-group-flush">
+        {% for c in consultas %}
+          <li class="list-group-item d-flex justify-content-between">
+            <div>
+              <strong>{{ c.data_horario|date:"d/m/Y H:i" }}</strong> - {{ c.profissional.nome }} ({{ c.get_tipo_display }})
+              <div class="text-muted small">Status: {{ c.get_status_display }}</div>
+            </div>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">Nenhuma consulta.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5 class="mb-2">Prontuários</h5>
+      <ul class="list-group list-group-flush">
+        {% for p in prontuarios %}
+          <li class="list-group-item">{{ p.criado_em|date:"d/m/Y" }} - {{ p.descricao }}</li>
+        {% empty %}
+          <li class="list-group-item text-muted">Sem registros.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-lg-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5 class="mb-2">Notificações</h5>
+      <ul class="list-group list-group-flush">
+        {% for n in notificacoes %}
+          <li class="list-group-item">{{ n.enviada_em|date:"d/m/Y H:i" }} - {{ n.mensagem }}</li>
+        {% empty %}
+          <li class="list-group-item text-muted">Nenhuma notificação.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5 class="mb-2">Receitas</h5>
+      <ul class="list-group list-group-flush">
+        {% for r in receitas %}
+          <li class="list-group-item">
+            <div><strong>{{ r.profissional.nome }}</strong> - {{ r.emitida_em|date:"d/m/Y H:i" }}</div>
+            <div class="text-muted small">{{ r.texto }}</div>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">Sem receitas.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

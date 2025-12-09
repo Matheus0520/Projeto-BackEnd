@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Agendar Consulta</h2>
+<form method="post" class="bg-white p-3 rounded shadow-sm">
+  {% csrf_token %}
+  {% if paciente_logado %}
+    <div class="mb-3">
+      <label class="form-label">Paciente</label>
+      <input class="form-control" value="{{ paciente_logado.nome }}" disabled>
+      <input type="hidden" name="paciente" value="{{ paciente_logado.id }}">
+    </div>
+  {% else %}
+    <div class="mb-3">
+      <label class="form-label">Paciente</label>
+      <select class="form-select" name="paciente" required>
+        {% for p in pacientes %}<option value="{{ p.id }}">{{ p.nome }}</option>{% endfor %}
+      </select>
+    </div>
+  {% endif %}
+  <div class="mb-3">
+    <label class="form-label">Profissional</label>
+    <select class="form-select" name="profissional" required>
+      {% for prof in profissionais %}<option value="{{ prof.id }}">{{ prof.nome }} - {{ prof.especialidade }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Data e Horário</label>
+    <input class="form-control" type="datetime-local" name="data_horario" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Tipo</label>
+    <select class="form-select" name="tipo">
+      <option value="presencial">Presencial</option>
+      <option value="teleconsulta">Teleconsulta</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Observações</label>
+    <textarea class="form-control" name="observacoes"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Agendar</button>
+</form>
+{% endblock %}

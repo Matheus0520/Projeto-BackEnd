@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Emitir Receita Digital</h2>
+<form method="post" class="bg-white p-3 rounded shadow-sm">
+  {% csrf_token %}
+  {% if profissionais|length == 1 %}
+    <div class="mb-3">
+      <label class="form-label">Profissional</label>
+      <input class="form-control" value="{{ profissionais.0.nome }}" disabled>
+      <input type="hidden" name="profissional" value="{{ profissionais.0.id }}">
+    </div>
+  {% else %}
+    <div class="mb-3">
+      <label class="form-label">Profissional</label>
+      <select class="form-select" name="profissional">
+        {% for prof in profissionais %}<option value="{{ prof.id }}">{{ prof.nome }}</option>{% endfor %}
+      </select>
+    </div>
+  {% endif %}
+  <div class="mb-3">
+    <label class="form-label">Paciente</label>
+    <select class="form-select" name="paciente">
+      {% for pac in pacientes %}<option value="{{ pac.id }}">{{ pac.nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Receita</label>
+    <textarea class="form-control" name="texto" rows="4" required></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Emitir</button>
+</form>
+{% endblock %}

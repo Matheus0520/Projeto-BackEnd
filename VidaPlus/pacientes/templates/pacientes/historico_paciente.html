@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Histórico de {{ paciente.nome }}</h2>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5>Consultas</h5>
+      <ul class="list-group list-group-flush">
+        {% for c in consultas %}
+          <li class="list-group-item">{{ c.data_horario|date:"d/m/Y H:i" }} - {{ c.profissional.nome }} ({{ c.get_tipo_display }})</li>
+        {% empty %}
+          <li class="list-group-item text-muted">Sem consultas.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="p-3 bg-white rounded shadow-sm">
+      <h5>Prontuários</h5>
+      <ul class="list-group list-group-flush">
+        {% for p in prontuarios %}
+          <li class="list-group-item">{{ p.criado_em|date:"d/m/Y" }} - {{ p.descricao }}</li>
+        {% empty %}
+          <li class="list-group-item text-muted">Sem registros.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
